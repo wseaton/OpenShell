@@ -445,6 +445,7 @@ pub const MAX_UPSTREAM_PROXY_CA_BUNDLE_BYTES: u64 = 1024 * 1024;
 /// Returns a descriptive error (never containing file contents) when the path
 /// cannot be read, is not a regular file, exceeds the size bound, or holds no
 /// usable certificate.
+#[cfg(feature = "tls")]
 pub fn read_upstream_proxy_ca_bundle_file(path: &str, label: &str) -> Result<String, String> {
     let pem = read_regular_file_bounded(path, MAX_UPSTREAM_PROXY_CA_BUNDLE_BYTES).map_err(
         |err| match err {
@@ -481,6 +482,7 @@ pub fn read_upstream_proxy_ca_bundle_file(path: &str, label: &str) -> Result<Str
 ///
 /// Returns a descriptive error, prefixed with `label` and naming `path`, when
 /// the PEM holds no certificate block or no block contains valid X.509 DER.
+#[cfg(feature = "tls")]
 pub fn validate_upstream_proxy_ca_bundle_pem(
     pem: &str,
     path: &str,

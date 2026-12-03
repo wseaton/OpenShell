@@ -11,9 +11,9 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-openshell-crypto = { workspace = true, features = ["tls-tonic"] }
+openshell-crypto = { workspace = true, features = ["tls-tonic"], optional = true }
 async-trait = "0.1"
-openshell-extension-core = { path = "../openshell-extension-core" }
+openshell-extension-core = { path = "../openshell-extension-core", default-features = false, optional = true }
 openshell-policy-schema = { path = "../openshell-policy-schema" }
 glob = { workspace = true }
 prost = { workspace = true }
@@ -32,8 +32,8 @@ tracing = { workspace = true }
 url = { workspace = true }
 uuid = { workspace = true }
 ipnet = "2"
-rustls = { workspace = true }
-rustls-pemfile = { workspace = true }
+rustls = { workspace = true, optional = true }
+rustls-pemfile = { workspace = true, optional = true }
 base64 = { workspace = true }
 jsonwebtoken = { workspace = true, optional = true }
 zeroize = { workspace = true, optional = true }
@@ -48,16 +48,18 @@ nix = { workspace = true }
 rustix = { workspace = true }
 
 [features]
-default = ["telemetry"]
+default = ["telemetry", "tls"]
+## TLS / rustls / openshell-crypto support (gateway gRPC client, CA bundle validation, OAuth, JWT).
+tls = ["dep:openshell-crypto", "dep:openshell-extension-core", "dep:rustls", "dep:rustls-pemfile", "openshell-extension-core?/tls"]
 ## Compile in anonymous telemetry emission support. On by default; disable with
 ## `--no-default-features` (plus any other features you need) for a build that
 ## contains no telemetry endpoint, no HTTP client, and no emission code at all.
 driver-extraction = ["dep:tar", "dep:tempfile"]
-telemetry = ["dep:reqwest", "dep:chrono", "reqwest?/blocking"]
+telemetry = ["tls", "dep:reqwest", "dep:chrono", "reqwest?/blocking"]
 ## OAuth2 token request helpers used by supervisor and gateway.
-oauth = ["dep:reqwest"]
+oauth = ["tls", "dep:reqwest"]
 ## Strict Ed25519 JWT issuance and verification for authenticated sandbox sessions.
-jwt = ["dep:jsonwebtoken", "dep:zeroize"]
+jwt = ["tls", "dep:jsonwebtoken", "dep:zeroize"]
 ## Propagate the active W3C trace context on supervisor gateway calls.
 trace-context = ["dep:openshell-otel"]
 

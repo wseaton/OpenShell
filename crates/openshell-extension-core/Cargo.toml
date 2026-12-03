@@ -10,12 +10,16 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[features]
+default = ["tls"]
+tls = ["tonic/tls-native-roots"]
+
 [dependencies]
 hyper-util = { workspace = true, features = ["tokio"] }
 serde = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 tokio = { workspace = true }
-tonic = { workspace = true, features = ["channel", "tls-native-roots"] }
+tonic = { workspace = true, features = ["channel"] }
 tower = { workspace = true }
 
 [dev-dependencies]
