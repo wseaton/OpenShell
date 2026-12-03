@@ -11,9 +11,9 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-openshell-crypto = { workspace = true, features = ["tls-tonic"] }
+openshell-crypto = { workspace = true, features = ["tls-tonic"], optional = true }
 async-trait = "0.1"
-openshell-extension-core = { path = "../openshell-extension-core" }
+openshell-extension-core = { path = "../openshell-extension-core", default-features = false, optional = true }
 openshell-policy-schema = { path = "../openshell-policy-schema" }
 openshell-spiffe = { path = "../openshell-spiffe" }
 glob = { workspace = true }
@@ -34,7 +34,7 @@ tracing = { workspace = true }
 url = { workspace = true }
 uuid = { workspace = true }
 ipnet = "2"
-rustls = { workspace = true }
+rustls = { workspace = true, optional = true }
 base64 = { workspace = true }
 jsonwebtoken = { workspace = true, optional = true }
 zeroize = { workspace = true, optional = true }
@@ -51,16 +51,18 @@ rustix = { workspace = true }
 libc = "0.2"
 
 [features]
-default = ["telemetry"]
+default = ["telemetry", "tls"]
+## TLS / rustls / openshell-crypto support (gateway gRPC client, CA bundle validation, OAuth, JWT).
+tls = ["dep:openshell-crypto", "dep:openshell-extension-core", "dep:rustls", "openshell-extension-core?/tls"]
 ## Compile in anonymous telemetry emission support. On by default; disable with
 ## `--no-default-features` (plus any other features you need) for a build that
 ## contains no telemetry endpoint, no HTTP client, and no emission code at all.
 driver-extraction = ["dep:tar", "dep:tempfile"]
-telemetry = ["dep:reqwest", "dep:jiff", "reqwest?/blocking"]
+telemetry = ["tls", "dep:reqwest", "dep:jiff", "reqwest?/blocking"]
 ## OAuth2 token request helpers used by supervisor and gateway.
-oauth = ["dep:reqwest"]
+oauth = ["tls", "dep:reqwest"]
 ## Strict Ed25519 JWT issuance and verification for authenticated sandbox sessions.
-jwt = ["dep:jsonwebtoken", "dep:zeroize"]
+jwt = ["tls", "dep:jsonwebtoken", "dep:zeroize"]
 ## Conversions to `openshell-otel` types.
 otel = ["dep:openshell-otel"]
 ## Command-line flags shared by compute drivers.

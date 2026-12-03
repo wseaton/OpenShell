@@ -9,6 +9,7 @@ mod auth;
 mod identity;
 mod jwt;
 mod store;
+#[cfg(feature = "tls")]
 mod transport;
 
 pub use auth::{BearerTokenInterceptor, BearerTokenSlot, TokenSlotError};
@@ -17,6 +18,7 @@ pub use jwt::{
     EXTENSION_JWT_TYP, ExtensionCallerKind, ExtensionJwtClaims, MAX_EXTENSION_TOKEN_TTL,
 };
 pub use store::ExtensionCredentialStore;
+#[cfg(feature = "tls")]
 pub use transport::{
     ExtensionChannelConfig, ExtensionServerTrust, TransportError, connect_channel,
 };

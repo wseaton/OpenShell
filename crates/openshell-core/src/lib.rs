@@ -34,6 +34,7 @@ pub mod external_driver_socket;
 pub mod forward;
 pub mod google_cloud;
 pub mod gpu;
+#[cfg(feature = "tls")]
 pub mod grpc_client;
 pub mod host_pattern;
 pub mod image;
