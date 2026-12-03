@@ -3,6 +3,7 @@
 
 //! Utility helpers shared across compute-driver crates.
 
+#[cfg(feature = "tls")]
 use rustls::pki_types::{CertificateDer, pem::PemObject};
 use std::path::{Path, PathBuf};
 

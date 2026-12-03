@@ -81,9 +81,17 @@ impl HostKeyFingerprint {
     /// Hashes the blob exactly as it appears in the server's key exchange
     /// reply and in a `known_hosts` line.
     pub fn of_blob(blob: &[u8]) -> Result<Self, HostKeyError> {
-        openshell_crypto::sha256(blob)
-            .map(Self)
-            .map_err(|err| HostKeyError::Crypto(err.to_string()))
+        #[cfg(feature = "tls")]
+        {
+            openshell_crypto::sha256(blob)
+                .map(Self)
+                .map_err(|err| HostKeyError::Crypto(err.to_string()))
+        }
+        #[cfg(not(feature = "tls"))]
+        {
+            use sha2::Digest as _;
+            Ok(Self(sha2::Sha256::digest(blob).into()))
+        }
     }
 }
 

@@ -1766,10 +1766,12 @@ async fn pin_transparent_tcp<R: TrustedResolver>(
     let plan = pinned_transparent_plan(dns, original, decision)
         .await
         .map_err(TransparentPinRefusal::Mapping)?;
+    let empty_static_hosts = openshell_isolation_interface::static_hosts::StaticHosts::default();
     let connector = validate_destination(DestinationRequest {
         host: &decision.intent.destination.host,
         port: original.port(),
         sandbox_entrypoint_pid: 0,
+        static_hosts: &empty_static_hosts,
         plan: &plan,
     })
     .await
